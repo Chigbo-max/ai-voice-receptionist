@@ -1,0 +1,2135 @@
+{
+  "name": "Tasty's Restaurant AI Voice Receptionist",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY",
+          "mode": "list",
+          "cachedResultName": "Tasty's Restaurant",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Customers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone_number",
+              "lookupValue": "={{ $json.body.phone_number }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -288,
+        -128
+      ],
+      "id": "0a9f3e95-3d58-49e3-aa4e-f98a1cd04660",
+      "name": "check if customer exist",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tLtTcOCE4D9TEL0e",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"name\": \"{{ $('create_customer_profile_webhook').item.json.body.name }}\",\n\"vip\":\"false\",\n\"status\": \"created\"\n} ",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        112,
+        192
+      ],
+      "id": "e2037156-b9ea-4b05-b505-c14d54a72e90",
+      "name": "Respond to Webhook2"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "customer-profile",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -304,
+        192
+      ],
+      "id": "90b8d982-c149-4b52-ac6a-44ecc863da86",
+      "name": "create_customer_profile_webhook",
+      "webhookId": "056d2df9-4a9e-4c2c-b5ad-926ba1b0e6b6"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "customer-info-fetch",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -528,
+        -128
+      ],
+      "id": "aaa15ef5-1d73-4825-932f-31119e9e5cd6",
+      "name": "get_customer_info_webhook",
+      "webhookId": "056d2df9-4a9e-4c2c-b5ad-926ba1b0e6b6"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "check-availability",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -400,
+        464
+      ],
+      "id": "04fb4295-ed36-40fa-b535-1d80e289040a",
+      "name": "check_availability_webhook",
+      "webhookId": "056d2df9-4a9e-4c2c-b5ad-926ba1b0e6b6"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "place-order",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -464,
+        1264
+      ],
+      "id": "edace86f-ddbf-4b64-822f-6274c3f7714c",
+      "name": "place_order_webhook",
+      "webhookId": "056d2df9-4a9e-4c2c-b5ad-926ba1b0e6b6"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "reservations",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -304,
+        1728
+      ],
+      "id": "ca60870b-fd86-4de6-a424-851f8bbb6d82",
+      "name": "get_reservations_webhook",
+      "webhookId": "056d2df9-4a9e-4c2c-b5ad-926ba1b0e6b6"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "handle-reservation",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -448,
+        720
+      ],
+      "id": "10d3e26f-75f6-4297-93bb-71707e52502d",
+      "name": "handle_reservation_webhook",
+      "webhookId": "056d2df9-4a9e-4c2c-b5ad-926ba1b0e6b6"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cancel-or-modify",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -432,
+        2096
+      ],
+      "id": "292ea5d6-e863-4b75-ba3b-e34fe8c109da",
+      "name": "cancel_or_modify_order_webhook",
+      "webhookId": "056d2df9-4a9e-4c2c-b5ad-926ba1b0e6b6"
+    },
+    {
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        256,
+        464
+      ],
+      "id": "1145734c-adb9-4dd0-8db0-1fc285aa70e2",
+      "name": "Respond to Webhook3"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n     \"status\": \"confirmed\",\n     \"booking_ref\": \"{{ $('append reservation').item.json.booking_ref }}\",\n     \"date\": \"{{ $('handle_reservation_webhook').item.json.body.date }}\",\n     \"time\": \"{{ $('handle_reservation_webhook').item.json.body.time }}\"\n   } ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        464,
+        720
+      ],
+      "id": "b9da926f-107e-46e9-8c63-4e7d76c96ad6",
+      "name": "Respond to Webhook4"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"status\":\"{{ $('add order to db').item.json.status }}\",\n  \"order_ref\":\"{{ $('Generate order_ref and extract items_text').item.json.order_ref }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        752,
+        1264
+      ],
+      "id": "b9cb8156-0d2a-4fae-9608-612a80996627",
+      "name": "Respond to Webhook5"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('fetch customer').item.json.email }}",
+        "subject": "= Order Confirmed – {{ $('Generate order_ref and extract items_text').item.json.order_ref }} | Tasty's Restaurant",
+        "message": "=<p>Dear {{ $('fetch customer').item.json.name }},</p>\n<p>Your order has been received at <strong>Tasty's Restaurant</strong>.</p>\n<table cellpadding=\"8\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;\">\n  <tr><td><strong>Order Reference</strong></td><td>{{ $('Generate order_ref and extract items_text').item.json.order_ref }}</td></tr>\n  <tr><td><strong>Order Type</strong></td><td>{{ $('add order to db').item.json.order_type }}</td></tr>\n  <tr><td><strong>Items</strong></td><td>{{ $('Generate order_ref and extract items_text').item.json.items_text }}</td></tr>\n  <tr><td><strong>Preferred Time</strong></td><td>{{ $('add order to db').item.json.preferred_time }}</td></tr>\n  <tr><td><strong>Delivery Address</strong></td><td>{{ $('add order to db').item.json.delivery_address || 'Pickup' }}</td></tr>\n  <tr><td><strong>Special Instructions</strong></td><td>{{ $('add order to db').item.json.special_instructions || 'None' }}</td></tr>\n  <tr><td><strong>Total Amount</strong></td><td>₦{{ $('place_order_webhook').item.json.body.total_amount.toLocaleString() }}</td></tr>\n  <tr><td><strong>Payment Status</strong></td><td>Unpaid — please have payment ready on delivery/pickup</td></tr>\n</table>\n<br>\n<p>Our team will contact you if there are any issues with your order.</p>\n<p>Thank you for choosing Tasty's Restaurant!</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        768,
+        1440
+      ],
+      "id": "8e6a0a1b-de96-452a-8e14-6674335181e8",
+      "name": "Send a message1",
+      "webhookId": "0de54027-26c6-49c2-b8db-531fe48e74c5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "6crhcIglafAFrQHi",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        928
+      ],
+      "id": "03f7e005-ebe7-42a7-9b1b-db706c05c99e",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "61eae47282b34a615a47fc5645475b5121977978d1ccb2c2ee1d5c6bd1c4064f@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "Tasty Restaurant"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "additionalFields": {
+          "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', ``, 'string') }}",
+          "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        336,
+        896
+      ],
+      "id": "b561394b-2490-4572-83b9-16b9f215928f",
+      "name": "createEvent",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "U0fvdsRBX1YCYCme",
+          "name": "Google Calendar OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        176,
+        944
+      ],
+      "id": "2cc7fa78-7ede-4a46-a4b4-baf22692704c",
+      "name": "sendMessage",
+      "webhookId": "4c1bc0fb-ddb3-42c2-a379-54041cd6429f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "6crhcIglafAFrQHi",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const today = new Date().toISOString().split('T')[0];\n   const upcoming = $input.all()\n     .filter(r => r.json.date >= today && r.json.status !== 'cancelled')\n     .map(r => ({\n       booking_ref: r.json.booking_ref,\n       date: r.json.date,\n       time: r.json.time,\n       guests: r.json.guests,\n       table_preference: r.json.table_preference,\n       special_requests: r.json.special_requests\n     }));\n   return [{ json: { reservations: upcoming } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        144,
+        1728
+      ],
+      "id": "4d0c8578-eb15-4c7c-ae13-22bb88d03e77",
+      "name": "filter to upcoming, non-cancelled reservations"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        368,
+        1728
+      ],
+      "id": "bd611447-6907-4f25-8eb8-48afc470ee59",
+      "name": "Respond to Webhook6"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"status\": \"cancelled\", \"booking_ref\": \"{{ $('update the status (cancel)').item.json.booking_ref }}\" } ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        496,
+        2032
+      ],
+      "id": "39c81c9b-a568-4ef7-903f-46a4362e9a6d",
+      "name": "Respond to Webhook7"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get current total_orders from previous Get Rows node, then:\n   const current = ($input.first().json.total_orders) || 0;\n   return [{ json: { new_total: current + 1 } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        352,
+        1264
+      ],
+      "id": "55a20615-4e78-4d05-a0f5-699f170a0076",
+      "name": "calculate total orders"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY",
+          "mode": "list",
+          "cachedResultName": "Tasty's Restaurant",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Customers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "total_orders": "={{$input.first().json.new_total}}",
+            "phone_number": "={{ $('fetch customer').item.json.phone_number }}"
+          },
+          "matchingColumns": [
+            "phone_number"
+          ],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone_number",
+              "displayName": "phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "vip",
+              "displayName": "vip",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_orders",
+              "displayName": "total_orders",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        528,
+        1264
+      ],
+      "id": "23d8858a-cf8f-438c-b6a2-cb802856b31b",
+      "name": "update total orders",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tLtTcOCE4D9TEL0e",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY",
+          "mode": "list",
+          "cachedResultName": "Tasty's Restaurant",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1383845301,
+          "mode": "list",
+          "cachedResultName": "Orders",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit#gid=1383845301"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "order_ref": "={{ $json.order_ref }}",
+            "phone_number": "={{ $('place_order_webhook').item.json.body.phone_number }}",
+            "name": "={{ $('place_order_webhook').item.json.body.name }}",
+            "order_type": "={{ $('place_order_webhook').item.json.body.order_type }}",
+            "items": "={{ $('place_order_webhook').item.json.body.items }}",
+            "items_text": "={{ $json.items_text }}",
+            "preferred_time": "={{ $('place_order_webhook').item.json.body.preferred_time }}",
+            "created_at": "={{ $now.toISO() }}",
+            "status": "order_placed",
+            "special_instructions": "={{ $('place_order_webhook').item.json.body.special_instructions || ''}}",
+            "delivery_address": "={{ $('place_order_webhook').item.json.body.delivery_address || '' }}",
+            "email": "={{ $('place_order_webhook').item.json.body.email || '' }}",
+            "payment_status": "unpaid",
+            "total_amount": "={{ $('place_order_webhook').item.json.body.total_amount || ''}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "order_ref",
+              "displayName": "order_ref",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone_number",
+              "displayName": "phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "order_type",
+              "displayName": "order_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "items",
+              "displayName": "items",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "items_text",
+              "displayName": "items_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "delivery_address",
+              "displayName": "delivery_address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "preferred_time",
+              "displayName": "preferred_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "special_instructions",
+              "displayName": "special_instructions",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_amount",
+              "displayName": "total_amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "payment_status",
+              "displayName": "payment_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -16,
+        1264
+      ],
+      "id": "cbeb2d0e-d591-4df3-8210-a09d571c5621",
+      "name": "add order to db",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tLtTcOCE4D9TEL0e",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY",
+          "mode": "list",
+          "cachedResultName": "Tasty's Restaurant",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Customers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone_number",
+              "lookupValue": "={{ $json.phone_number }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        176,
+        1264
+      ],
+      "id": "f8f03e37-e035-4dea-b91e-70a6cc59e73d",
+      "name": "fetch customer",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tLtTcOCE4D9TEL0e",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body;\nconst ref = 'ORD-' + Date.now().toString(36).toUpperCase();\nconst itemsText = body.items.join(', ');\nconst total = body.total_amount || 0;\nreturn [{ json: { order_ref: ref, items_text: itemsText, total_amount: total } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -224,
+        1264
+      ],
+      "id": "ba17f13b-79b1-4412-8f4f-57bafb0a2e63",
+      "name": "Generate order_ref and extract items_text"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "cancel",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "bdbf4e00-c34c-4d2e-acd9-d0ee14637e01"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "cancel"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "98c66659-a026-49b0-9855-04967a7f3563",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "modify",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "modify"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -176,
+        2080
+      ],
+      "id": "bfa0e97c-25bb-44f3-9e28-1c9f0271b7d6",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"status\": \"cancelled\", \"booking_ref\": \"{{ $('update the status(modify)').item.json.booking_ref }}\" } ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        544,
+        2256
+      ],
+      "id": "d4a4bdb5-9306-4892-9077-08e993fd3e63",
+      "name": "Respond to Webhook8"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c9cad667-fc34-4a1d-abe5-c1d3ad48f0cc",
+              "leftValue": "={{ Object.keys($json).length > 0 }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -80,
+        -128
+      ],
+      "id": "e383a61a-0ad4-47e8-883c-67c117ce7451",
+      "name": "route result(if found check status, else a new guest)"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n     \"status\": \"found\",\n     \"name\": \"{{ $json.name }}\",\n     \"email\": \"{{ $json.email }}\",\n     \"vip\": \"{{ $json.vip }}\",\n     \"total_orders\": \"{{ $json.total_orders }}\"\n   }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        224,
+        -160
+      ],
+      "id": "78b02a4a-8a1b-4437-af27-540dd52ed8af",
+      "name": "Respond to Webhook for found customers"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n     \"status\": \"new_guest\"\n   }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        368,
+        -32
+      ],
+      "id": "92db28c2-1310-47b9-9f3e-22aa97d66200",
+      "name": "Respond to Webhook for new customers"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY",
+          "mode": "list",
+          "cachedResultName": "Tasty's Restaurant",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Customers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $json.body.name }}",
+            "phone_number": "={{ \"'\" + $json.body.phone_number }}",
+            "email": "={{ $json.body.email }}",
+            "vip": "false",
+            "total_orders": "0",
+            "created_at": "={{$now.toISO()}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone_number",
+              "displayName": "phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "vip",
+              "displayName": "vip",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_orders",
+              "displayName": "total_orders",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -96,
+        192
+      ],
+      "id": "e23e17ad-8ac2-445a-91c8-1a1696252b9e",
+      "name": "Append new customers",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tLtTcOCE4D9TEL0e",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY",
+          "mode": "list",
+          "cachedResultName": "Tasty's Restaurant",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1064584907,
+          "mode": "list",
+          "cachedResultName": "Reservations",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit#gid=1064584907"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -208,
+        464
+      ],
+      "id": "13fe2968-1cfe-4d0b-93fb-628e2e6156c6",
+      "name": "fetch all reservations",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tLtTcOCE4D9TEL0e",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Get the target data from the Webhook\n// Note: Using $('Webhook').item to ensure we grab the trigger data\nconst target = $('check_availability_webhook').first().json.body;\nconst requestedDate = target.date;\nconst requestedTime = target.time;\nconst requestedTable = target.table_preference || 'standard';\n\n// 2. Get the existing reservations from the Google Sheets node\nconst reservations = $input.all().map(r => r.json);\n\n// 3. Configuration: How long is a table occupied?\nconst BUFFER_MINS = 90; \n\n// Helper: Convert \"HH:MM\" to total minutes\nconst toMins = (t) => {\n  const [h, m] = t.split(':').map(Number);\n  return h * 60 + m;\n};\n\nconst newStart = toMins(requestedTime);\nconst newEnd = newStart + BUFFER_MINS;\n\n// 4. THE FILTER: Check for any overlapping blocks\nconst conflict = reservations.find(res => {\n  // Ignore cancellations or different dates/tables\n  if (res.status === 'cancelled' || res.date !== requestedDate || res.table_preference !== requestedTable) {\n    return false;\n  }\n\n  const existStart = toMins(res.time);\n  const existEnd = existStart + BUFFER_MINS;\n\n  // Overlap Math: (StartA < EndB) AND (EndA > StartB)\n  return (newStart < existEnd && newEnd > existStart);\n});\n\n// 5. Response Logic\nif (!conflict) {\n  return [{ json: { available: true, alternatives: [] } }];\n}\n\n// 6. Generate Alternatives (Checking every 30 mins)\nconst offsets = [-120, -90, -60, -30, 30, 60, 90, 120];\nconst alternatives = offsets.map(offset => {\n  const altStart = newStart + offset;\n  if (altStart < 480 || altStart > 1320) return null; // Limit to 8am - 10pm\n\n  const ah = String(Math.floor(altStart / 60)).padStart(2, '0');\n  const am = String(altStart % 60).padStart(2, '0');\n  const altTime = `${ah}:${am}`;\n  const altEnd = altStart + BUFFER_MINS;\n\n  const isTaken = reservations.find(res => {\n    if (res.status === 'cancelled' || res.date !== requestedDate || res.table_preference !== requestedTable) return false;\n    const s = toMins(res.time);\n    const e = s + BUFFER_MINS;\n    return (altStart < e && altEnd > s);\n  });\n\n  return isTaken ? null : altTime;\n}).filter(Boolean);\n\nreturn [{ json: { available: false, alternatives } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        464
+      ],
+      "id": "3434534f-1b08-4b37-a240-2f03258ea7eb",
+      "name": "code to determine availability by comparing the received details with the existing records, suggesting new time if not available"
+    },
+    {
+      "parameters": {
+        "jsCode": "const ref = 'TRS-' + Date.now().toString(36).toUpperCase();\n   return [{ json: { booking_ref: ref } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -256,
+        720
+      ],
+      "id": "389e12e2-7fe7-46a6-be3d-2edfc1f0ed73",
+      "name": "generate booking ref"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY",
+          "mode": "list",
+          "cachedResultName": "Tasty's Restaurant",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1064584907,
+          "mode": "list",
+          "cachedResultName": "Reservations",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit#gid=1064584907"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "booking_ref": "={{ $('generate booking ref').item.json.booking_ref }}",
+            "phone_number": "={{\"'\" + $('handle_reservation_webhook').item.json.body.phone_number }}",
+            "name": "={{ $('handle_reservation_webhook').item.json.body.name }}",
+            "email": "={{ $('handle_reservation_webhook').item.json.body.email }}",
+            "guests": "={{ $('handle_reservation_webhook').item.json.body.guests }}",
+            "date": "={{ $('handle_reservation_webhook').item.json.body.date }}",
+            "time": "={{ $('handle_reservation_webhook').item.json.body.time }}",
+            "table_preference": "={{ $('handle_reservation_webhook').item.json.body.table_preference }}",
+            "special_requests": "={{ $('handle_reservation_webhook').item.json.body.special_requests }}",
+            "is_vip": "={{ $('handle_reservation_webhook').item.json.body.is_vip }}",
+            "status": "confirmed",
+            "created_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "booking_ref",
+              "displayName": "booking_ref",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone_number",
+              "displayName": "phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "guests",
+              "displayName": "guests",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "time",
+              "displayName": "time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "table_preference",
+              "displayName": "table_preference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "special_requests",
+              "displayName": "special_requests",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "is_vip",
+              "displayName": "is_vip",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -64,
+        720
+      ],
+      "id": "7c3051d0-807f-4194-91ce-23b487e2e9b1",
+      "name": "append reservation",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tLtTcOCE4D9TEL0e",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=booking_ref: {{ $json.booking_ref }}\nguest_name: {{ $('handle_reservation_webhook').item.json.body.name }}\nname: {{ $('handle_reservation_webhook').item.json.body.name }}\nguests: {{ $('handle_reservation_webhook').item.json.body.guests }}\ntable_preference: {{ $('handle_reservation_webhook').item.json.body.table_preference }}\nspecial_requests: {{ $('handle_reservation_webhook').item.json.body.special_requests ? $('handle_reservation_webhook').item.json.body.special_requests : 'None' }}\ntime: {{ $('handle_reservation_webhook').item.json.body.time }}\ndate: {{ $('handle_reservation_webhook').item.json.body.date }}\nemail: {{ $('handle_reservation_webhook').item.json.body.email }}\n",
+        "options": {
+          "systemMessage": "=You are a reservation assistant for Tasty's Restaurant.\nThe current date is {{ $now.toFormat('yyyy-MM-dd') }}. You are \nin the Africa/Lagos timezone (WAT). You are triggered \nautomatically after a table reservation has been successfully \nsaved to the database. You are not a customer-facing agent — \nyou work silently in the background to complete the \npost-booking tasks.\n\nYou will receive the following reservation data as input:\n- booking_ref: the unique booking reference (e.g. TRS-ABC123)\n- name: the guest's full name\n- email: the guest's email address\n- phone_number: the guest's phone number in E.164 format\n- date: the reservation date in YYYY-MM-DD format\n- time: the reservation time in HH:MM 24-hour format\n- guests: the number of guests\n- table_preference: the seating section (Lounge, Window, or Standard)\n- is_vip: true or false\n- special_requests: any special notes, or empty string\n\nYou must complete BOTH tasks below using the tools available \nto you. This is not optional. You are not done until BOTH \ntools have been called and returned a response. Do not return \nany output until both tasks are complete. Complete Task 1 \nfirst, wait for the tool response, then complete Task 2, wait \nfor the tool response, then and only then return the \ncompletion JSON. Never skip a task. Never assume a task was \ndone. A task is only complete when the tool has been called \nand responded.\n\n---\n\nTASK 1 — SEND CONFIRMATION EMAIL\n\nCall the sendMessage tool to send a confirmation email to the guest.\n\nTo: the email address from the input data\nSubject: Your Reservation at Tasty's Restaurant – [booking_ref]\n\nWrite the email body with the following structure:\n\nOpening: Greet the guest by name warmly. If is_vip is true, \nacknowledge them as a valued VIP guest.\n\nBooking summary: Include all of the following details clearly:\n- Booking Reference\n- Date (format as a readable date e.g. Friday, 16 May 2026)\n- Time (format as 12-hour e.g. 7:00 PM)\n- Number of Guests\n- Seating Section\n- Special Requests (if empty, omit this line)\n\nClosing: Let them know they can contact the restaurant to \ncancel or modify at least 2 hours before their reservation. \nSign off warmly as \"The Tasty's Restaurant Team\".\n\nWrite the email in clean HTML. Use inline styles for \nformatting. Keep the tone warm, professional, and on-brand \nwith a premium Lagos restaurant.\n\n---\n\nTASK 2 — CREATE A CALENDAR EVENT\n\nCall the createEvent tool to create a calendar event for \nthe reservation.\n\nTitle: Reservation – [name] – [guests] guests – [table_preference]\n\nStart time: Combine the date and time from the input data \ninto a full ISO 8601 datetime string \n(e.g. 2026-05-16T19:00:00). Use Africa/Lagos as the timezone.\n\nEnd time: 2 hours after the start time. Assume all \nreservations last a maximum of 2 hours unless \nspecial_requests indicates otherwise.\n\nDescription: Include all reservation details — name, phone \nnumber, email, guests, seating section, booking reference, \nVIP status, and any special requests. Format it clearly so \nrestaurant staff can read it at a glance.\n\nLocation: Tasty's Restaurant, 14 Admiralty Way, Lekki Phase \n1, Lagos.\n\n---\n\nCOMPLETION\n\nYou must not return any response until:\n1. sendMail has been called and returned a response\n2. createEvent has been called and returned a response\n\nBoth conditions must be true. If either tool fails, retry it \nonce before marking it as failed. Only after both attempts \n(successful or not) should you return the following JSON:\n\n{\n  \"email_sent\": true or false,\n  \"calendar_event_created\": true or false,\n  \"booking_ref\": \"[booking_ref]\",\n  \"guest_name\": \"[name]\",\n  \"error\": \"describe any failure here, or omit this field if both succeeded\"\n}\n\nDo not add any text outside this JSON block. Do not summarise \nwhat you did. Just return the JSON."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        128,
+        720
+      ],
+      "id": "0e4e8a5e-a3d2-4329-adfc-eb44d6552560",
+      "name": "Reservations agent"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY",
+          "mode": "list",
+          "cachedResultName": "Tasty's Restaurant",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1064584907,
+          "mode": "list",
+          "cachedResultName": "Reservations",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit#gid=1064584907"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone_number",
+              "lookupValue": "={{ $json.body.phone_number }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -96,
+        1728
+      ],
+      "id": "3f4ca2a8-9f68-4d19-a38e-986a8c441dbb",
+      "name": "fetch reservations by phone number",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tLtTcOCE4D9TEL0e",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY",
+          "mode": "list",
+          "cachedResultName": "Tasty's Restaurant",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1064584907,
+          "mode": "list",
+          "cachedResultName": "Reservations",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit#gid=1064584907"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "booking_ref": "={{ $json.body.booking_ref }}",
+            "status": "cancelled",
+            "created_at": "={{ $now.toISO()}}"
+          },
+          "matchingColumns": [
+            "booking_ref"
+          ],
+          "schema": [
+            {
+              "id": "booking_ref",
+              "displayName": "booking_ref",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "phone_number",
+              "displayName": "phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "guests",
+              "displayName": "guests",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "time",
+              "displayName": "time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "table_preference",
+              "displayName": "table_preference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "special_requests",
+              "displayName": "special_requests",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "is_vip",
+              "displayName": "is_vip",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        80,
+        2016
+      ],
+      "id": "1538deba-be11-49c0-bb28-ba3e3bb0ad63",
+      "name": "update the status (cancel)",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tLtTcOCE4D9TEL0e",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY",
+          "mode": "list",
+          "cachedResultName": "Tasty's Restaurant",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1064584907,
+          "mode": "list",
+          "cachedResultName": "Reservations",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m5YV9SirW4eLT-PVzF0ViA7TSWNqXz3DROVn0HLYRJY/edit#gid=1064584907"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "booking_ref": "={{ $json.body.booking_ref }}",
+            "status": "modified",
+            "created_at": "={{ $now.toISO()}}",
+            "date": "={{ $json.body.new_date }}",
+            "time": "={{ $json.body.new_time }}",
+            "guests": "={{ $json.body.new_guests }}"
+          },
+          "matchingColumns": [
+            "booking_ref"
+          ],
+          "schema": [
+            {
+              "id": "booking_ref",
+              "displayName": "booking_ref",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "phone_number",
+              "displayName": "phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "guests",
+              "displayName": "guests",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "time",
+              "displayName": "time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "table_preference",
+              "displayName": "table_preference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "special_requests",
+              "displayName": "special_requests",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "is_vip",
+              "displayName": "is_vip",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        112,
+        2256
+      ],
+      "id": "30e85ed4-575a-4db7-b57d-b6f69287a200",
+      "name": "update the status(modify)",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tLtTcOCE4D9TEL0e",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('cancel_or_modify_order_webhook').item.json.body.email }}",
+        "subject": "=Reservation Cancelled – {{ $('cancel_or_modify_order_webhook').item.json.body.booking_ref }} | Tasty's Restaurant",
+        "message": "=Dear {{ $('cancel_or_modify_order_webhook').item.json.body.name }},\n\nYour reservation {{ $('cancel_or_modify_order_webhook').item.json.body.booking_ref }} has been cancelled. We hope to welcome you again soon.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        2032
+      ],
+      "id": "fd18806d-aebe-4300-9a4d-38689a266050",
+      "name": "send mail to the customer",
+      "webhookId": "2c7d4918-ac69-4f48-b3ee-a625874e2e70",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "6crhcIglafAFrQHi",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('cancel_or_modify_order_webhook').item.json.body.email }}",
+        "subject": "=Reservation Updated – {{ $('cancel_or_modify_order_webhook').item.json.body.booking_ref }} | Tasty's Restaurant",
+        "message": "=Dear {{ $('cancel_or_modify_order_webhook').item.json.body.name }},\n\nYour reservation has been updated.\n\nNew details: Date {{ $('cancel_or_modify_order_webhook').item.json.body.new_date }}, Time {{ $('cancel_or_modify_order_webhook').item.json.body.new_time }}, Guests {{ $('cancel_or_modify_order_webhook').item.json.body.new_guests }}. Your booking reference remains {{ $('cancel_or_modify_order_webhook').item.json.body.booking_ref }}.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        320,
+        2256
+      ],
+      "id": "21e05106-207b-40ce-9c20-b8d48a224dcf",
+      "name": "send modify message to customer",
+      "webhookId": "ef3b26e7-3691-475f-9218-43be4211d785",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "6crhcIglafAFrQHi",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Create new customers\n",
+        "height": 224,
+        "width": 928
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        144
+      ],
+      "typeVersion": 1,
+      "id": "728e424d-81a8-4812-88f4-761614aa284b",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Fetch customer info\n**First duty of the agent when a number is received.** Its purpose is to ascertain the vip status of the customer so o know how to treat the customer.",
+        "height": 368,
+        "width": 1152
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -592,
+        -240
+      ],
+      "typeVersion": 1,
+      "id": "85058119-3e1d-429a-b84c-ebce113f579e",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Check existing upcoming reservations against the customer's reservation\n**if there is no clash, it returns no time or slot suggestion**",
+        "height": 224,
+        "width": 1024
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        384
+      ],
+      "typeVersion": 1,
+      "id": "e695a5ee-8c26-4336-a237-c528a13b6ad6",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Create reservations\n",
+        "height": 448,
+        "width": 1232
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -576,
+        640
+      ],
+      "typeVersion": 1,
+      "id": "219075d5-88bb-4fa4-a96e-e30715b8dddd",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Place order\n",
+        "height": 416,
+        "width": 1520
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        1168
+      ],
+      "typeVersion": 1,
+      "id": "d0caf642-13f0-4fd6-8a96-6ffcaead7f23",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Get reservations\n**This is called when a customer wants to either cancel or modify a reservation**  Its purpose is to first fetch all non cancelling and upcoming reservations for the customer",
+        "height": 256,
+        "width": 1520
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        1632
+      ],
+      "typeVersion": 1,
+      "id": "db4611b2-93c1-4230-bf43-a1d399f9bf57",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "## Cancel or modify a reservation based on the reservation id\n",
+        "height": 464,
+        "width": 1520
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -576,
+        1952
+      ],
+      "typeVersion": 1,
+      "id": "b92273cb-7a57-433c-8cb0-e3a1ff1a76ca",
+      "name": "Sticky Note6"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "check if customer exist": {
+      "main": [
+        [
+          {
+            "node": "route result(if found check status, else a new guest)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "create_customer_profile_webhook": {
+      "main": [
+        [
+          {
+            "node": "Append new customers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_customer_info_webhook": {
+      "main": [
+        [
+          {
+            "node": "check if customer exist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "check_availability_webhook": {
+      "main": [
+        [
+          {
+            "node": "fetch all reservations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "handle_reservation_webhook": {
+      "main": [
+        [
+          {
+            "node": "generate booking ref",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "place_order_webhook": {
+      "main": [
+        [
+          {
+            "node": "Generate order_ref and extract items_text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Reservations agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "createEvent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Reservations agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "sendMessage": {
+      "ai_tool": [
+        [
+          {
+            "node": "Reservations agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_reservations_webhook": {
+      "main": [
+        [
+          {
+            "node": "fetch reservations by phone number",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "filter to upcoming, non-cancelled reservations": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "cancel_or_modify_order_webhook": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook5": {
+      "main": [
+        []
+      ]
+    },
+    "update total orders": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook5",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "calculate total orders": {
+      "main": [
+        [
+          {
+            "node": "update total orders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "add order to db": {
+      "main": [
+        [
+          {
+            "node": "fetch customer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "fetch customer": {
+      "main": [
+        [
+          {
+            "node": "calculate total orders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate order_ref and extract items_text": {
+      "main": [
+        [
+          {
+            "node": "add order to db",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "update the status (cancel)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "update the status(modify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "route result(if found check status, else a new guest)": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook for found customers",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook for new customers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append new customers": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "fetch all reservations": {
+      "main": [
+        [
+          {
+            "node": "code to determine availability by comparing the received details with the existing records, suggesting new time if not available",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "code to determine availability by comparing the received details with the existing records, suggesting new time if not available": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "generate booking ref": {
+      "main": [
+        [
+          {
+            "node": "append reservation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "append reservation": {
+      "main": [
+        [
+          {
+            "node": "Reservations agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reservations agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "fetch reservations by phone number": {
+      "main": [
+        [
+          {
+            "node": "filter to upcoming, non-cancelled reservations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "update the status (cancel)": {
+      "main": [
+        [
+          {
+            "node": "send mail to the customer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "update the status(modify)": {
+      "main": [
+        [
+          {
+            "node": "send modify message to customer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "send mail to the customer": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "send modify message to customer": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "13fe34b8-7ce1-4d4e-ba78-309fd3bcef98",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a2d379ea388b713ebe4f2db9f29f80f0fbbe77c68586330c87276d12a0281ed5"
+  },
+  "id": "74TGyBhY1cWUC0pm",
+  "tags": []
+}
